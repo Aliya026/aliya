@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> Aliya | Portfolio</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      color: white;
+      transition: background 0.5s ease;
+    }
+
+    /* THEMES */
+    body.cyberpunk {
+      background: linear-gradient(135deg, #0f172a, #3b0764, #4c1d95);
+    }
+
+    body.forest {
+      background: linear-gradient(135deg, #064e3b, #065f46, #0f766e);
+    }
+
+    body.amber {
+      background: linear-gradient(135deg, #7c2d12, #78350f, #92400e);
+    }
+
+    body.winter {
+      background: linear-gradient(135deg, #1e3a8a, #312e81, #0f172a);
+    }
+
+    body.midnight {
+      background: linear-gradient(135deg, #0f172a, #111827, #000000);
+    }
+
+    body.sunset {
+      background: linear-gradient(135deg, #7f1d1d, #831843, #450a0a);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 100px 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 40px;
+      text-align: center;
+      font-weight: 900;
+      color: cyan;
+    }
+
+    p {
+      color: rgba(255,255,255,0.78);
+      line-height: 1.6;
+    }
+
+    /* NAVBAR */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 999;
+      padding: 15px 0;
+      transition: all 0.3s ease;
+    }
+
+    nav.scrolled {
+      background: rgba(0,0,0,0.65);
+      backdrop-filter: blur(10px);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: cyan;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: rgba(255,255,255,0.75);
+      font-weight: 600;
+      text-transform: capitalize;
+      transition: 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: white;
+      transform: scale(1.08);
+    }
+
+    .nav-links a.active {
+      color: cyan;
+      font-weight: 800;
+    }
+
+    /* THEME MENU */
+    .theme-box {
+      position: relative;
+    }
+
+    .theme-btn {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 8px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 18px;
+      color: white;
+      transition: 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .theme-menu {
+      position: absolute;
+      right: 0;
+      top: 45px;
+      width: 170px;
+      background: rgba(0,0,0,0.65);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 12px;
+      padding: 10px;
+      display: none;
+    }
+
+    .theme-menu button {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 6px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      background: transparent;
+      color: rgba(255,255,255,0.8);
+      text-align: left;
+      transition: 0.2s;
+      font-weight: 600;
+    }
+
+    .theme-menu button:hover {
+      background: rgba(255,255,255,0.1);
+      color: white;
+    }
+
+    .theme-menu.show {
+      display: block;
+    }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.2);
+      margin-bottom: 20px;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+
+    .subtitle {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: cyan;
+      margin-bottom: 10px;
+    }
+
+    .hero-desc {
+      max-width: 750px;
+      margin: auto;
+      font-size: 1.1rem;
+      margin-bottom: 35px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 35px;
+    }
+
+    .btn {
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      font-weight: 800;
+      color: white;
+      text-decoration: none;
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      background: linear-gradient(90deg, #7c3aed, #ec4899);
+      transition: 0.2s ease;
+      box-shadow: 0 0 25px rgba(168,85,247,0.35);
+    }
+
+    .btn:hover {
+      transform: scale(1.06);
+    }
+
+    .scroll-down {
+      font-size: 32px;
+      color: rgba(255,255,255,0.7);
+      animation: bounce 1.4s infinite;
+      cursor: pointer;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+
+    /* CARDS */
+    .card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 0 25px rgba(255,255,255,0.06);
+      transition: 0.25s ease;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+    }
+
+    /* GRID */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    /* SKILLS */
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .tag {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #7c3aed, #ec4899);
+    }
+
+    /* PROJECTS */
+    .project-title {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: cyan;
+    }
+
+    .project-period {
+      font-size: 0.85rem;
+      opacity: 0.75;
+      font-weight: 700;
+    }
+
+    .project-points {
+      margin-top: 12px;
+      margin-bottom: 14px;
+    }
+
+    .project-points li {
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 6px;
+      list-style: none;
+    }
+
+    .project-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tech-pill {
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      opacity: 0.95;
+      font-weight: 600;
+    }
+
+    /* CERTIFICATIONS */
+    .cert-item {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .cert-icon {
+      font-size: 26px;
+    }
+
+    /* CONTACT FORM */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(0,0,0,0.25);
+      color: white;
+      outline: none;
+      font-size: 1rem;
+    }
+
+    textarea {
+      resize: none;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .status {
+      padding: 12px;
+      border-radius: 12px;
+      display: none;
+      font-weight: 700;
+    }
+
+    .status.success {
+      display: block;
+      background: rgba(34,197,94,0.2);
+      border: 1px solid rgba(34,197,94,0.4);
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 25px 0;
+      text-align: center;
+      background: rgba(255,255,255,0.05);
+      border-top: 1px solid rgba(255,255,255,0.15);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+  </style>
+</head>
+
+<body class="cyberpunk">
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <div class="container nav-inner">
+      
+
+      <div class="nav-links">
+        <a href="#home" class="active">home</a>
+        <a href="#about">about</a>
+        <a href="#skills">skills</a>
+        <a href="#experience">experience</a>
+        <a href="#projects">projects</a>
+        <a href="#certifications">certifications</a>
+        <a href="#volunteering">volunteering</a>
+        <a href="#contact">contact</a>
+      </div>
+
+      <div class="theme-box">
+        <button class="theme-btn" id="themeBtn">🎨</button>
+        <div class="theme-menu" id="themeMenu">
+          <button onclick="setTheme('cyberpunk')">Cyberpunk</button>
+          <button onclick="setTheme('forest')">Forest</button>
+          <button onclick="setTheme('amber')">Amber</button>
+          <button onclick="setTheme('winter')">Winter</button>
+          <button onclick="setTheme('midnight')">Midnight</button>
+          <button onclick="setTheme('sunset')">Sunset</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HOME -->
+  <section id="home">
+    <div class="container hero">
+      <div class="badge">🎯 Open to Opportunities</div>
+
+      <h1>ALIYA KHAN</h1>
+
+      <div class="subtitle">Software Engineer | Java Developer</div>
+
+      <p class="hero-desc">
+        Software Engineer with experience in Java, Spring Boot, Microservices, REST APIs, Docker, CI/CD and PostgreSQL.
+        Interested in backend development, Machine Learning, and AI-driven applications.
+      </p>
+
+      <div class="btn-row">
+        <a class="btn" href="https://github.com/Aliya026" target="_blank">🐙 GitHub</a>
+        <a class="btn" href="https://linkedin.com/in/aliyakhan26" target="_blank">💼 LinkedIn</a>
+        <a class="btn" href="https://leetcode.com/u/aliyakhan26/" target="_blank">💻 LeetCode</a>
+        <a class="btn" href="mailto:aliyakhanaliya333@gmail.com">✉️ Email Me</a>
+      </div>
+      
+
+      <div class="scroll-down" onclick="scrollToSection('about')">⌄</div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <h2>About Me</h2>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>📚 Education</h3>
+          <br>
+          <p><b id="edu1Title">Post Graduate Diploma in Computer Science and Application</b></p>
+          <p id="edu1College">SNDT Women’s University</p>
+          <p id="edu1Cgpa">CGPA: 9.27/10 | 2026</p>
+          <br>
+          <p><b id="edu2Title">Bachelor of Technology</b></p>
+          <p id="edu2College">Integral University</p>
+          <p id="edu2Cgpa">CGPA: 8.0/10 | 2023</p>
+        </div>
+
+        <div class="card">
+          <h3>🧠 Strengths</h3>
+          <br>
+          <p>• Backend Development (Java, Spring Boot)</p>
+          <p>• REST APIs & Microservices</p>
+          <p>• Databases (PostgreSQL, MySQL)</p>
+          <p>• Docker, Kubernetes & CI/CD</p>
+          <p>• Strong foundation in Math for ML</p>
+        </div>
+      </div>
+
+      <br>
+
+      <div class="card">
+        <h3>🏆 Achievements</h3>
+        <br>
+        <div class="grid-3">
+          <div>
+            <b>Tech Mahindra</b>
+            <p>Awarded the Bravo Award for exceptional contribution and value creation.</p>
+          </div>
+
+          <div>
+            <b>Hackathon</b>
+            <p>Won 1st Prize in annual hackathon at SNDT Women’s University.</p>
+          </div>
+
+          <div>
+            <b>Certifications</b>
+            <p>Top scores in NPTEL and Coursera courses (Java, Math, Probability & Statistics).</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="container">
+      <h2>Technical Skills</h2>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Programming Languages</h3>
+          <div class="skill-tags">
+            <span class="tag">Java</span>
+            <span class="tag">C++</span>
+            <span class="tag">Python</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">SQL</span>
+            <span class="tag">R</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Frameworks</h3>
+          <div class="skill-tags">
+            <span class="tag">Spring Boot</span>
+            <span class="tag">Hibernate JPA</span>
+            <span class="tag">Apache Camel</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Databases & Cloud</h3>
+          <div class="skill-tags">
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">Oracle SQL</span>
+            <span class="tag">AWS</span>
+            <span class="tag">Docker</span>
+            <span class="tag">Kubernetes</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Tools & IDE</h3>
+          <div class="skill-tags">
+            <span class="tag">VS Code</span>
+            <span class="tag">IntelliJ IDEA</span>
+            <span class="tag">SonarQube</span>
+            <span class="tag">Swagger</span>
+            <span class="tag">Postman</span>
+            <span class="tag">Git</span>
+            <span class="tag">Putty</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Core Concepts</h3>
+          <div class="skill-tags">
+            <span class="tag">REST APIs</span>
+            <span class="tag">Microservices</span>
+            <span class="tag">CI/CD</span>
+            <span class="tag">OOP</span>
+            <span class="tag">Testing</span>
+          </div>
+        </div>
+
+
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="container">
+      <h2>Work Experience</h2>
+
+      <div class="card">
+        <h3 style="color: cyan;">Tech Mahindra Ltd. — Associate Software Engineer</h3>
+        <p><b>Dec 2023 – Apr 2025 | Pune, India</b></p>
+        <br>
+        <p>• Developed and maintained software solutions for a Telecom client using the Hansen product catalogue model.</p>
+        <p>• Designed and developed RESTful APIs and microservices using Java and Spring Boot.</p>
+        <p>• Integrated complex data flows across systems using the Apache Camel framework.</p>
+        <p>• Containerized applications using Docker for scalable and consistent deployments.</p>
+        <p>• Managed CI/CD pipelines using GitLab for reliable builds and deployments.</p>
+        <p>• Automated functional testing using Citrus framework, reducing testing effort by 30% and improving coverage by 25%.</p>
+        <p>• Worked extensively with PostgreSQL for design, querying, and optimization.</p>
+        <p>• Delivered features across 60+ user stories while maintaining code quality and stability.</p>
+        <p>• Resolved critical defects in ICT and E2E testing environments.</p>
+      </div>
+
+      <br>
+
+      <div class="card">
+        <h3 style="color: cyan;">KDDI India Ltd. — Summer Intern (Data Analyst)</h3>
+        <p><b>Jun 2022 – Jul 2022 | Gurugram, India</b></p>
+        <br>
+        <p>• Queried and analyzed datasets using SQL to generate weekly sales reports.</p>
+        <p>• Cleaned and prepared raw data using Python and Excel for analysis and visualization.</p>
+        <p>• Performed exploratory data analysis (EDA) to identify trends, missing values, and inconsistencies.</p>
+        <p>• Created Power BI dashboards to visualize KPIs and summary metrics.</p>
+        <p>• Used Excel to support ad-hoc analysis and reporting.</p>
+        <p>• Collaborated with analysts to understand reporting requirements and implement changes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container">
+      <h2>Featured Projects</h2>
+
+      <div class="grid-2">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between;">
+            <div class="project-title">Prediction of Heart Disease</div>
+            <div class="project-period">Jun 2025 – Aug 2025</div>
+          </div>
+
+          <br>
+
+          <p>
+            Developed a supervised machine learning model to predict heart disease using publicly available patient datasets.
+          </p>
+
+          <ul class="project-points">
+            <li>✓ Performed preprocessing: missing values handling, scaling, and EDA to identify key risk factors.</li>
+            <li>✓ Implemented Logistic Regression, Decision Trees, and Random Forest for classification.</li>
+            <li>✓ Evaluated models using accuracy, precision, recall, and confusion matrix to reduce false negatives.</li>
+          </ul>
+
+          <div class="project-tech">
+            <span class="tech-pill">Python</span>
+            <span class="tech-pill">Scikit-learn</span>
+            <span class="tech-pill">Pandas</span>
+            <span class="tech-pill">EDA</span>
+            <span class="tech-pill">ML</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between;">
+            <div class="project-title">Appointment Scheduling System</div>
+            <div class="project-period">Aug 2023 – Sep 2023</div>
+          </div>
+
+          <br>
+
+          <p>
+            Engineered a Java Full Stack application to automate doctor-patient appointment scheduling and management.
+          </p>
+
+          <ul class="project-points">
+            <li>✓ Designed responsive front-end using HTML, CSS, and JavaScript for better user experience.</li>
+            <li>✓ Developed and integrated RESTful APIs for seamless front-end and back-end communication.</li>
+            <li>✓ Designed normalized MySQL database schema and optimized queries for faster retrieval.</li>
+          </ul>
+
+          <div class="project-tech">
+            <span class="tech-pill">Java</span>
+            <span class="tech-pill">Spring Boot</span>
+            <span class="tech-pill">REST APIs</span>
+            <span class="tech-pill">MySQL</span>
+            <span class="tech-pill">HTML/CSS/JS</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certifications">
+    <div class="container">
+      <h2>Certifications & Coursework</h2>
+
+      <div class="card cert-item">
+        <div class="cert-icon">🏅</div>
+        <p>Programming in Java – NPTEL (98%)</p>
+      </div>
+      <br>
+
+      <div class="card cert-item">
+        <div class="cert-icon">🏅</div>
+        <p>Discrete Mathematics – NPTEL (90%)</p>
+      </div>
+      <br>
+
+      <div class="card cert-item">
+        <div class="cert-icon">🏅</div>
+        <p>Introduction to Probability and Data with R – Coursera (93.40%)</p>
+      </div>
+      <br>
+
+      <div class="card cert-item">
+        <div class="cert-icon">🏅</div>
+        <p>Inferential Statistics – Coursera (97.32%)</p>
+      </div>
+      <br>
+
+      <div class="card cert-item">
+        <div class="cert-icon">🏅</div>
+        <p>Mathematics for Machine Learning: Multivariate Calculus – Coursera (92.25%)</p>
+      </div>
+      <br>
+
+      <div class="card cert-item">
+        <div class="cert-icon">🏅</div>
+        <p>Mathematics for Machine Learning: Linear Algebra – Coursera (100%)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VOLUNTEERING -->
+  <section id="volunteering">
+    <div class="container">
+      <h2>Volunteering Experience</h2>
+
+      <div class="card">
+        <h3 style="color: cyan;">Teaching Assistant — YMCA</h3>
+        <p><b>July 2025 – Present</b></p>
+        <br>
+        <p>• Supported students by assisting with academic sessions and explaining concepts clearly.</p>
+      </div>
+
+      <br>
+
+      <div class="card">
+        <h3 style="color: cyan;">Member — Google Developer Group (GDG), Lucknow</h3>
+        <p><b>March 2022 – September 2023</b></p>
+        <br>
+        <p>• Participated in developer meetups, learning sessions, and collaborative technical events.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <h2>Let's Connect</h2>
+
+      <p style="text-align:center; font-size: 1.2rem; margin-bottom: 40px;">
+        Open to software engineering roles, backend development opportunities, and collaborative projects.
+      </p>
+
+      <div class="card">
+        <div class="grid-3" style="text-align:center;">
+          <a href="mailto:aliyakhanaliya333@gmail.com" style="text-decoration:none; color:white; font-weight:700;">
+            ✉️ <br><br> Email Me
+          </a>
+
+          <a href="https://github.com/Aliya026" target="_blank" style="text-decoration:none; color:white; font-weight:700;">
+            🐙 <br><br> GitHub
+          </a>
+
+          <a href="https://linkedin.com/in/aliyakhan26" target="_blank" style="text-decoration:none; color:white; font-weight:700;">
+            💼 <br><br> LinkedIn
+          </a>
+        </div>
+      </div>
+
+      <br><br>
+
+      <div class="card">
+        <h3 style="text-align:center; color: cyan;">Send Me a Message</h3>
+
+        <div class="status" id="statusBox"></div>
+
+        <form id="contactForm">
+          <div class="form-row">
+            <input type="text" id="name" placeholder="Your Name" required />
+            <input type="email" id="email" placeholder="Your Email" required />
+          </div>
+
+          <input type="text" id="subject" placeholder="Subject" />
+
+          <textarea id="message" rows="5" placeholder="Write your message..." required></textarea>
+
+          <button class="btn" type="submit">📩 Send Message</button>
+        </form>
+      </div>
+
+      <br>
+
+      <div style="text-align:center; margin-top: 20px;">
+        <p><b>Aliya Khan</b></p>
+        <p>+91-6394011892</p>
+        <p>Mumbai, Maharashtra, India</p>
+        <p style="margin-top:8px;">📧 aliyakhanaliya333@gmail.com</p>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Aliya Khan. Built with HTML, CSS & JavaScript.</p>
+    <p style="opacity:0.7; margin-top: 6px;">Theme Switcher Enabled</p>
+  </footer>
+
+  <script>
+    const navbar = document.getElementById("navbar");
+
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 50) navbar.classList.add("scrolled");
+      else navbar.classList.remove("scrolled");
+    });
+
+    // THEME MENU TOGGLE
+    const themeBtn = document.getElementById("themeBtn");
+    const themeMenu = document.getElementById("themeMenu");
+
+    themeBtn.addEventListener("click", () => {
+      themeMenu.classList.toggle("show");
+    });
+
+    // CLOSE MENU ON OUTSIDE CLICK
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".theme-box")) {
+        themeMenu.classList.remove("show");
+      }
+    });
+
+    // SET THEME
+    function setTheme(theme) {
+      document.body.className = theme;
+      themeMenu.classList.remove("show");
+    }
+
+    // ACTIVE NAV LINK
+    const sections = document.querySelectorAll("section");
+    const navLinks = document.querySelectorAll(".nav-links a");
+
+    window.addEventListener("scroll", () => {
+      let current = "";
+      sections.forEach((section) => {
+        const sectionTop = section.offsetTop;
+        if (scrollY >= sectionTop - 150) {
+          current = section.getAttribute("id");
+        }
+      });
+
+      navLinks.forEach((link) => {
+        link.classList.remove("active");
+        if (link.getAttribute("href") === "#" + current) {
+          link.classList.add("active");
+        }
+      });
+    });
+
+    // SCROLL FUNCTION
+    function scrollToSection(id) {
+      document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+    }
+
+    // CONTACT FORM (MAILTO)
+    const form = document.getElementById("contactForm");
+    const statusBox = document.getElementById("statusBox");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const subject = document.getElementById("subject").value || "Portfolio Contact";
+      const message = document.getElementById("message").value;
+
+      const mailtoLink =
+        `mailto:aliyakhanaliya333@gmail.com?subject=${encodeURIComponent(subject)}&body=` +
+        encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
+
+      window.location.href = mailtoLink;
+
+      statusBox.className = "status success";
+      statusBox.innerText = "Opening your email app... Message ready to send!";
+
+      form.reset();
+    });
+  </script>
+
+</body>
+</html>
